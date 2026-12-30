@@ -31,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="mn"
+      data-scroll-behavior="smooth"
       className={`${golos.variable} ${oswald.variable} ${mongolian.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">

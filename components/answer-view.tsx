@@ -13,8 +13,11 @@ const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
  * One answer in three voices: explanation (blue), law (gold), lawyer (red).
  * Set `reveal` when it has just arrived, so its parts come in reading order.
  */
-export function AnswerView({ answer, reveal = false }: { answer: Answer; reveal?: boolean }) {
+export function AnswerView({ answer, reveal: justArrived = false }: { answer: Answer; reveal?: boolean }) {
   const id = useId();
+  // Coming back to a kept page would restart the CSS animations, so they are dropped once done.
+  const [settled, setSettled] = useState(false);
+  const reveal = justArrived && !settled;
   const [active, setActive] = useState<string | null>(null);
   const rise = reveal && "motion-safe:animate-rise";
 
@@ -45,7 +48,7 @@ export function AnswerView({ answer, reveal = false }: { answer: Answer; reveal?
                     aria-label={t.answer.showRef(point.ref)}
                     aria-pressed={active === point.ref}
                     onClick={() => showProvision(point.ref)}
-                    className="relative min-h-8 min-w-14 rounded-md bg-gold-soft px-2 text-sm font-medium text-ink tabular-nums transition-colors duration-150 ease-out after:absolute after:-inset-1.5 hover:bg-gold hover:text-on-gold aria-pressed:bg-gold aria-pressed:text-on-gold"
+                    className="relative min-h-8 min-w-14 rounded-md bg-gold-soft px-2 text-sm font-medium text-ink tabular-nums transition-colors duration-200 ease-out after:absolute after:-inset-1.5 hover:bg-gold hover:text-on-gold aria-pressed:bg-gold aria-pressed:text-on-gold"
                   >
                     {point.ref}
                   </button>
@@ -76,12 +79,15 @@ export function AnswerView({ answer, reveal = false }: { answer: Answer; reveal?
                   {/* The highlighter stroke: wipes in when its number is pressed. */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gold-soft transition-transform duration-300 ease-out group-data-active:scale-x-100 motion-reduce:transition-none rtl:origin-right"
+                    className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gold-soft transition-transform duration-500 ease-glide group-data-active:scale-x-100 motion-reduce:transition-none rtl:origin-right"
                   />
                   <dt className="relative self-start font-medium tabular-nums">
                     {provision.ref}
                     <span
                       aria-hidden="true"
+                      onAnimationEnd={
+                        index === answer.law.provisions.length - 1 ? () => setSettled(true) : undefined
+                      }
                       style={reveal ? delay(420 + index * 120) : undefined}
                       className={cn(
                         "absolute inset-x-0 -bottom-1 h-1 origin-left bg-gold rtl:origin-right",

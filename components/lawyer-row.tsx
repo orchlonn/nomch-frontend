@@ -12,7 +12,7 @@ export function LawyerRow({ lawyer }: { lawyer: Lawyer }) {
       <ViewTransition name={`seal-${lawyer.id}`} share="morph" default="none">
         <Seal
           letters={lawyer.initials}
-          className="size-16 transition-transform duration-150 ease-out motion-safe:group-hover:-rotate-6 @3xl:size-20"
+          className="size-16 transition-transform duration-200 ease-out motion-safe:group-hover:-rotate-6 @3xl:size-20"
         />
       </ViewTransition>
       <div className="min-w-0">
@@ -22,7 +22,7 @@ export function LawyerRow({ lawyer }: { lawyer: Lawyer }) {
             href={`/lawyers/${lawyer.id}`}
             prefetch
             transitionTypes={["forward"]}
-            className="transition-colors duration-150 ease-out after:absolute after:inset-0 group-hover:text-seal-text"
+            className="transition-colors duration-200 ease-out after:absolute after:inset-0 group-hover:text-seal-text"
           >
             {lawyer.name}
           </Link>

@@ -15,7 +15,7 @@ export function SampleQuestions({ onAsk }: { onAsk: (question: string) => void }
             <button
               type="button"
               onClick={() => onAsk(sample.question)}
-              className="min-h-11 w-full py-2.5 text-start text-khadag-text underline decoration-transparent underline-offset-4 transition-colors duration-150 ease-out hover:decoration-current"
+              className="min-h-11 w-full py-2.5 text-start text-khadag-text underline decoration-transparent underline-offset-4 transition-colors duration-200 ease-out hover:decoration-current"
             >
               {sample.question}
             </button>

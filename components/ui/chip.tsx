@@ -14,7 +14,7 @@ export function Chip({
       aria-pressed={pressed}
       className={cn(
         "min-h-11 rounded-full border border-control bg-surface px-4 text-base text-ink",
-        "transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+        "transition-[background-color,border-color,color,transform] duration-200 ease-out motion-safe:active:scale-[0.97]",
         "hover:border-khadag-text hover:text-khadag-text",
         "aria-pressed:border-khadag aria-pressed:bg-khadag aria-pressed:text-on-color",
         className,

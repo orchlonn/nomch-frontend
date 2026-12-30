@@ -31,7 +31,8 @@
   --on-gold: #0d2236;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Starts moving at once and settles slowly. For anything that travels. */
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -82,17 +83,18 @@
   --font-bichig: var(--font-mongolian);
 
   --ease-out: var(--ease-out);
+  --ease-glide: var(--ease-glide);
 
   --text-title: clamp(1.875rem, 1.5rem + 1.8vw, 2.875rem);
   --text-title--line-height: 1.2;
   --text-hero: clamp(2.375rem, 1.3rem + 4.3vw, 5rem);
   --text-hero--line-height: 1.12;
 
-  --animate-khadag-drop: khadag-drop 1100ms var(--ease-out) both;
+  --animate-khadag-drop: khadag-drop 1200ms var(--ease-glide) both;
   --animate-fringe: fringe-sway 1800ms var(--ease-out) both;
-  --animate-rise: rise 280ms var(--ease-out) both;
-  --animate-sweep: sweep 520ms var(--ease-out) both;
-  --animate-stamp: stamp 420ms var(--ease-out) both;
+  --animate-rise: rise 480ms var(--ease-glide) both;
+  --animate-sweep: sweep 640ms var(--ease-glide) both;
+  --animate-stamp: stamp 480ms var(--ease-out) both;
   --animate-weave: weave 1200ms linear infinite;
 
   @keyframes khadag-drop {
@@ -117,7 +119,7 @@
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(14px);
     }
   }
   @keyframes sweep {
@@ -184,53 +186,92 @@
   animation: none;
 }
 
+/* Same thing, new size and place: a seal, scaled as one picture. */
 ::view-transition-group(.morph) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--ease-move);
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-glide);
   z-index: 10;
 }
+/* Same frame, new contents: the old ones leave first, so they never show double. */
+::view-transition-group(.resize) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-glide);
+}
+::view-transition-old(.resize) {
+  animation: vt-fade-out 120ms var(--ease-out) both;
+}
+::view-transition-new(.resize) {
+  animation: vt-fade 320ms var(--ease-out) 40ms both;
+}
 ::view-transition-group(.reflow) {
-  animation-duration: 280ms;
-  animation-timing-function: var(--ease-move);
+  animation-duration: 400ms;
+  animation-timing-function: var(--ease-glide);
 }
 ::view-transition-old(.fade-out) {
-  animation: vt-fade 120ms var(--ease-out) reverse both;
+  animation: vt-fade-out 160ms var(--ease-out) both;
 }
 ::view-transition-new(.fade-in) {
-  animation: vt-fade 240ms var(--ease-out) both;
+  animation: vt-fade 360ms var(--ease-out) 90ms both;
 }
-::view-transition-old(.forward) {
-  --shift: -48px;
-  animation:
-    140ms var(--ease-out) both vt-fade reverse,
-    320ms var(--ease-move) both vt-slide reverse;
-}
-::view-transition-new(.forward) {
-  --shift: 48px;
-  animation:
-    220ms var(--ease-out) 100ms both vt-fade,
-    320ms var(--ease-move) both vt-slide;
-}
+/* The old page clears quickly and the new one starts before it is gone: no double text, no blank. */
+::view-transition-old(.forward),
 ::view-transition-old(.back) {
-  --shift: 48px;
   animation:
-    140ms var(--ease-out) both vt-fade reverse,
-    320ms var(--ease-move) both vt-slide reverse;
+    180ms var(--ease-out) both vt-fade-out,
+    480ms var(--ease-glide) both vt-leave;
 }
+::view-transition-new(.forward),
 ::view-transition-new(.back) {
-  --shift: -48px;
   animation:
-    220ms var(--ease-out) 100ms both vt-fade,
-    320ms var(--ease-move) both vt-slide;
+    360ms var(--ease-out) 90ms both vt-fade,
+    480ms var(--ease-glide) both vt-arrive;
+}
+::view-transition-old(.forward),
+::view-transition-new(.forward) {
+  --shift: 32px;
+}
+::view-transition-old(.back),
+::view-transition-new(.back) {
+  --shift: -32px;
 }
 @keyframes vt-fade {
   from {
     opacity: 0;
   }
 }
-@keyframes vt-slide {
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-arrive {
   from {
     transform: translateX(var(--shift));
+  }
+}
+@keyframes vt-leave {
+  to {
+    transform: translateX(calc(var(--shift) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Eases in as it is scrolled to. Browsers without scroll timelines just show it. */
+  @supports (animation-timeline: view()) {
+    .arrive {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
   }
 }
 
@@ -246,6 +287,6 @@
     animation-delay: 0s !important;
   }
   ::view-transition-old(*) {
-    animation-direction: reverse !important;
+    animation-name: vt-fade-out !important;
   }
 }

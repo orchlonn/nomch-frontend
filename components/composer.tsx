@@ -32,10 +32,10 @@ export function Composer({
   }
 
   return (
-    <ViewTransition name="composer" share="morph" default="none">
+    <ViewTransition name="composer" share="resize" update="resize" default="none">
       <form
         onSubmit={submit}
-        className="rounded-2xl border border-control bg-surface p-2 transition-colors duration-150 ease-out focus-within:border-khadag-text"
+        className="rounded-2xl border border-control bg-surface p-2 transition-colors duration-200 ease-out focus-within:border-khadag-text"
       >
         <label htmlFor={id} className={compact ? "sr-only" : "block px-3 pt-2 text-sm font-medium text-muted"}>
           {t.composer.label}

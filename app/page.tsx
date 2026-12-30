@@ -36,13 +36,15 @@ export default function Home() {
         <h2 className="max-w-3xl font-display text-title font-semibold">{t.home.exampleTitle}</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.home.exampleLead}</p>
         <p className="mt-10 mb-4 font-display text-2xl leading-tight font-semibold">{samples[0].question}</p>
-        <AnswerView answer={samples[0].answer} />
+        <div className="arrive">
+          <AnswerView answer={samples[0].answer} />
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
         <h2 className="max-w-3xl font-display text-title font-semibold">{t.home.lawyersTitle}</h2>
         <p className="mt-4 text-lg text-muted">{t.home.lawyersLead}</p>
-        <ul className="@container mt-8 border-t border-line">
+        <ul className="arrive @container mt-8 border-t border-line">
           {lawyers.slice(0, 3).map((lawyer) => (
             <li key={lawyer.id}>
               <LawyerRow lawyer={lawyer} />

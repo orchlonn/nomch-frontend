@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useDeferredValue, useEffect, useRef, ViewTransition } from "react";
 import { AnswerView } from "@/components/answer-view";
 import { Composer } from "@/components/composer";
 import { SampleQuestions } from "@/components/sample-questions";
@@ -10,7 +10,8 @@ import { t } from "@/content/mn";
 import { ask, retry, startOver, useTurns, type Turn } from "@/lib/consultation";
 
 export function Conversation() {
-  const turns = useTurns();
+  // Deferred, so React animates each change (searching, answer, start over) instead of cutting.
+  const turns = useDeferredValue(useTurns());
   const last = turns.at(-1);
   const lastRef = useRef<HTMLLIElement>(null);
 
@@ -29,26 +30,30 @@ export function Conversation() {
           <button
             type="button"
             onClick={startOver}
-            className="absolute end-0 top-5 min-h-11 sm:top-9 text-sm text-muted underline underline-offset-4 transition-colors duration-150 ease-out hover:text-ink"
+            className="absolute end-0 top-5 min-h-11 sm:top-9 text-sm text-muted underline underline-offset-4 transition-colors duration-200 ease-out hover:text-ink"
           >
             {t.ask.startOver}
           </button>
         )}
         {last ? (
-          <ol aria-label={t.ask.conversation} className="grid gap-14">
-            {turns.map((turn) => (
-              <li key={turn.id} ref={turn === last ? lastRef : undefined} className="scroll-mt-24">
-                <TurnView turn={turn} />
-              </li>
-            ))}
-          </ol>
+          <ViewTransition key="turns" enter="fade-in" exit="fade-out" default="none">
+            <ol aria-label={t.ask.conversation} className="grid gap-14">
+              {turns.map((turn) => (
+                <li key={turn.id} ref={turn === last ? lastRef : undefined} className="scroll-mt-24">
+                  <TurnView turn={turn} />
+                </li>
+              ))}
+            </ol>
+          </ViewTransition>
         ) : (
-          <div className="mt-4 max-w-xl">
-            <p className="text-lg text-muted">{t.ask.lead}</p>
-            <div className="mt-10">
-              <SampleQuestions onAsk={ask} />
+          <ViewTransition key="start" enter="fade-in" exit="fade-out" default="none">
+            <div className="mt-4 max-w-xl">
+              <p className="text-lg text-muted">{t.ask.lead}</p>
+              <div className="mt-10">
+                <SampleQuestions onAsk={ask} />
+              </div>
             </div>
-          </div>
+          </ViewTransition>
         )}
       </div>
 
@@ -70,25 +75,41 @@ function TurnView({ turn }: { turn: Turn }) {
   return (
     <article aria-busy={reply === "pending"}>
       <p className="text-sm font-medium text-muted">{t.ask.you}</p>
-      <h2 dir="auto" className="mt-1 mb-6 max-w-3xl font-display text-3xl leading-tight font-semibold break-words">
+      <h2
+        dir="auto"
+        className="mt-1 mb-6 max-w-3xl font-display text-3xl leading-tight font-semibold break-words"
+      >
         {turn.question}
       </h2>
-      {reply === "pending" ? (
-        <Searching />
-      ) : reply === "failed" ? (
-        <Notice title={t.ask.failedTitle} text={t.ask.failed}>
-          <Button onClick={() => retry(turn)}>{t.ask.retry}</Button>
-        </Notice>
-      ) : reply.kind === "unavailable" ? (
-        <Notice title={t.ask.unavailableTitle} text={t.ask.unavailable}>
-          <SampleQuestions onAsk={ask} />
-          <Link href="/lawyers" transitionTypes={["forward"]} className={buttonStyles("seal", "justify-self-start")}>
-            {t.ask.findLawyer}
-          </Link>
-        </Notice>
-      ) : (
-        <AnswerView answer={reply} reveal />
-      )}
+      <ViewTransition
+        key={reply === "pending" ? "searching" : "done"}
+        name={`reply-${turn.id}`}
+        share="resize"
+        default="none"
+      >
+        <div>
+          {reply === "pending" ? (
+            <Searching />
+          ) : reply === "failed" ? (
+            <Notice title={t.ask.failedTitle} text={t.ask.failed}>
+              <Button onClick={() => retry(turn)}>{t.ask.retry}</Button>
+            </Notice>
+          ) : reply.kind === "unavailable" ? (
+            <Notice title={t.ask.unavailableTitle} text={t.ask.unavailable}>
+              <SampleQuestions onAsk={ask} />
+              <Link
+                href="/lawyers"
+                transitionTypes={["forward"]}
+                className={buttonStyles("seal", "justify-self-start")}
+              >
+                {t.ask.findLawyer}
+              </Link>
+            </Notice>
+          ) : (
+            <AnswerView answer={reply} reveal />
+          )}
+        </div>
+      </ViewTransition>
     </article>
   );
 }

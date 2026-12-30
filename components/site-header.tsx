@@ -31,7 +31,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-              className="flex min-h-11 items-center rounded-lg px-3 font-medium text-muted transition-colors duration-150 ease-out hover:text-ink aria-[current=page]:bg-khadag-soft aria-[current=page]:text-ink sm:px-4"
+              className="flex min-h-11 items-center rounded-lg px-3 font-medium text-muted transition-colors duration-200 ease-out hover:text-ink aria-[current=page]:bg-khadag-soft aria-[current=page]:text-ink sm:px-4"
             >
               {link.label}
             </Link>

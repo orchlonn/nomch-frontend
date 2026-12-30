@@ -13,7 +13,7 @@ type Variant = keyof typeof variants;
 export const buttonStyles = (variant: Variant = "primary", className?: string) =>
   cn(
     "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-base font-medium",
-    "transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+    "transition-[background-color,border-color,color,transform] duration-200 ease-out motion-safe:active:scale-[0.97]",
     "disabled:pointer-events-none disabled:bg-line disabled:text-muted",
     variants[variant],
     className,
