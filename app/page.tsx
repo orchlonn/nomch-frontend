@@ -7,6 +7,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { Khadag } from "@/components/ui/khadag";
 import { t } from "@/content/mn";
 import { samples } from "@/lib/assistant";
+import { stageIds } from "@/lib/cases";
 import { lawyers } from "@/lib/lawyers";
 
 export default function Home() {
@@ -55,6 +56,29 @@ export default function Home() {
         <Link href="/lawyers" transitionTypes={["forward"]} className={buttonStyles("outline", "mt-6")}>
           {t.home.allLawyers}
         </Link>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+          <h2 className="max-w-3xl font-display text-title font-semibold">{t.home.proTitle}</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.home.proLead}</p>
+          <ol className="arrive mt-8 grid grid-cols-2 gap-x-8 sm:grid-cols-4">
+            {stageIds.map((id, index) => (
+              <li key={id} className="flex items-baseline gap-3 border-t border-line py-3">
+                <span className="font-display text-xl font-medium text-seal-text tabular-nums">{index + 1}</span>
+                {t.stages[id]}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/pro" transitionTypes={["forward"]} className={buttonStyles()}>
+              {t.home.openPro}
+            </Link>
+            <Link href="/plans" transitionTypes={["forward"]} className={buttonStyles("outline")}>
+              {t.home.openPlans}
+            </Link>
+          </div>
+        </div>
       </section>
     </PageTransition>
   );

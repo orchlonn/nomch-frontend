@@ -2,14 +2,7 @@
  * Sample directory. Every person here is invented so the interface has
  * something to show. Replace `lawyers` with real, verified profiles.
  */
-export const areaIds = [
-  "labour",
-  "consumer",
-  "family",
-  "property",
-  "business",
-  "criminal",
-] as const;
+export const areaIds = ["labour", "consumer", "family", "property", "business", "criminal"] as const;
 
 export type AreaId = (typeof areaIds)[number];
 export type LanguageId = "mn" | "en" | "ru" | "ko" | "zh";
@@ -70,8 +63,7 @@ export const lawyers: Lawyer[] = [
     years: 9,
     languages: ["mn", "ko"],
     fee: 70000,
-    about:
-      "Гэрлэлт цуцлах, хүүхдийн асрамж, тэтгэлгийн асуудлыг аль болох эвлэрлээр шийдвэрлэхэд тусалдаг.",
+    about: "Гэрлэлт цуцлах, хүүхдийн асрамж, тэтгэлгийн асуудлыг аль болох эвлэрлээр шийдвэрлэхэд тусалдаг.",
     slots: slots(["mon", "13:00"], ["wed", "10:00"], ["wed", "17:00"], ["fri", "09:30"]),
   },
   {
@@ -122,8 +114,7 @@ export const lawyers: Lawyer[] = [
     years: 18,
     languages: ["mn", "ru"],
     fee: 150000,
-    about:
-      "Мөрдөн шалгах ажиллагааны эхний өдрөөс эхлэн сэжигтэн, хохирогчийн эрхийг хамгаалан оролцдог.",
+    about: "Мөрдөн шалгах ажиллагааны эхний өдрөөс эхлэн сэжигтэн, хохирогчийн эрхийг хамгаалан оролцдог.",
     slots: slots(["mon", "09:00"], ["thu", "17:30"]),
   },
   {
@@ -143,5 +134,4 @@ export const lawyers: Lawyer[] = [
 
 export const getLawyer = (id: string) => lawyers.find((lawyer) => lawyer.id === id);
 
-export const isAreaId = (value: string | null): value is AreaId =>
-  areaIds.includes(value as AreaId);
+export const isAreaId = (value: string | null): value is AreaId => areaIds.includes(value as AreaId);

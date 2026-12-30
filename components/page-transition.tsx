@@ -8,9 +8,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       exit={{ forward: "forward", back: "back", default: "fade-out" }}
       default="none"
     >
-      <main className="flex-1">
-        {children}
-      </main>
+      <main className="flex-1">{children}</main>
     </ViewTransition>
   );
 }

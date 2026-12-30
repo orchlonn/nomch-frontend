@@ -17,11 +17,11 @@ export type Answer = {
 
 export type Reply = Answer | { kind: "unavailable" };
 
-const LABOUR_LAW = {
+export const LABOUR_LAW = {
   title: "Хөдөлмөрийн тухай хууль",
   url: "https://legalinfo.mn/mn/detail/16230709635751",
 };
-const CONSUMER_LAW = {
+export const CONSUMER_LAW = {
   title: "Хэрэглэгчийн эрхийг хамгаалах тухай хууль",
   url: "https://legalinfo.mn/mn/detail/551",
 };
@@ -153,7 +153,6 @@ export async function askAssistant(question: string): Promise<Reply> {
   await new Promise((resolve) => setTimeout(resolve, 1600));
   const text = question.trim();
   const sample =
-    samples.find((item) => item.question === text) ??
-    samples.find((item) => item.match.test(text));
+    samples.find((item) => item.question === text) ?? samples.find((item) => item.match.test(text));
   return sample?.answer ?? { kind: "unavailable" };
 }

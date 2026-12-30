@@ -2,11 +2,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 /** A toggle in a row of filters. Pass `pressed` to mark the active one. */
-export function Chip({
-  pressed,
-  className,
-  ...props
-}: ComponentProps<"button"> & { pressed: boolean }) {
+export function Chip({ pressed, className, ...props }: ComponentProps<"button"> & { pressed: boolean }) {
   return (
     <button
       data-slot="chip"

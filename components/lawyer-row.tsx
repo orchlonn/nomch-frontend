@@ -39,7 +39,9 @@ export function LawyerRow({ lawyer }: { lawyer: Lawyer }) {
         </span>
       </p>
       <p className="col-start-2 text-sm text-muted @3xl:col-start-auto @3xl:text-end">
-        <span className="block font-display text-2xl font-medium text-ink tabular-nums">{t.lawyers.fee(lawyer.fee)}</span>
+        <span className="block font-display text-2xl font-medium text-ink tabular-nums">
+          {t.lawyers.fee(lawyer.fee)}
+        </span>
         {t.lawyers.feeUnit}
       </p>
     </article>
