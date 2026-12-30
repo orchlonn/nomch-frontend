@@ -1,69 +1,59 @@
-import Image from "next/image";
+import Link from "next/link";
+import { AnswerView } from "@/components/answer-view";
+import { HomeAsk } from "@/components/home-ask";
+import { LawyerRow } from "@/components/lawyer-row";
+import { PageTransition } from "@/components/page-transition";
+import { buttonStyles } from "@/components/ui/button";
+import { Khadag } from "@/components/ui/khadag";
+import { t } from "@/content/mn";
+import { samples } from "@/lib/assistant";
+import { lawyers } from "@/lib/lawyers";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <PageTransition>
+      <section className="mx-auto grid max-w-6xl grid-cols-[4.5rem_1fr] gap-x-5 px-4 sm:px-8 md:grid-cols-[11rem_1fr] md:gap-x-14">
+        <Khadag className="h-full md:row-span-2">
+          {/* The brand name in traditional script, which reads top to bottom. */}
+          <span
+            lang="mn-Mong"
+            aria-hidden="true"
+            className="translate-x-[0.28em] self-center font-bichig text-5xl leading-none whitespace-nowrap [writing-mode:vertical-lr] md:text-[8rem]"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            ᠨᠣᠮᠴᠢ
+          </span>
+        </Khadag>
+        <div className="pt-8 pb-10 md:pt-16 md:pb-8">
+          <h1 className="font-display text-hero font-semibold">{t.home.title}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.home.lead}</p>
         </div>
-      </main>
-    </div>
+        <div className="col-span-2 pt-6 md:col-span-1 md:col-start-2 md:max-w-2xl md:pt-0 md:pb-16">
+          <HomeAsk />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-8 md:pt-28">
+        <h2 className="max-w-3xl font-display text-title font-semibold">{t.home.exampleTitle}</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.home.exampleLead}</p>
+        <p className="mt-10 mb-4 font-display text-2xl leading-tight font-semibold">{samples[0].question}</p>
+        <AnswerView answer={samples[0].answer} />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+        <h2 className="max-w-3xl font-display text-title font-semibold">{t.home.lawyersTitle}</h2>
+        <p className="mt-4 text-lg text-muted">{t.home.lawyersLead}</p>
+        <ul className="@container mt-8 border-t border-line">
+          {lawyers.slice(0, 3).map((lawyer) => (
+            <li key={lawyer.id}>
+              <LawyerRow lawyer={lawyer} />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-muted">{t.lawyers.sample}</p>
+        <Link href="/lawyers" transitionTypes={["forward"]} className={buttonStyles("outline", "mt-6")}>
+          {t.home.allLawyers}
+        </Link>
+      </section>
+    </PageTransition>
   );
 }

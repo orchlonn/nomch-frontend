@@ -1,26 +1,251 @@
 @import "tailwindcss";
 
+/*
+ * Colour says who is speaking:
+ *   khadag (silk blue)  the AI's explanation and the product itself
+ *   gold                the text of the law
+ *   seal (stamp red)    a human lawyer
+ * Keep these roles when adding surfaces.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light dark;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #edf4f8;
+  --surface: #ffffff;
+  --ink: #0d2236;
+  --muted: #48607a;
+  --line: #c9d9e4;
+  --control: #6f8aa0;
+
+  --khadag: #145fb5;
+  --khadag-deep: #0f4c93;
+  --khadag-weave: #3a83d6;
+  --khadag-text: #145fb5;
+  --khadag-soft: #dcebf9;
+  --gold: #f3b52e;
+  --gold-soft: #fdeec4;
+  --seal: #b82a1c;
+  --seal-deep: #96200f;
+  --seal-text: #b82a1c;
+  --on-color: #ffffff;
+  --on-gold: #0d2236;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0a1a28;
+    --surface: #11273a;
+    --ink: #e9f2f9;
+    --muted: #a3b9cb;
+    --line: #27445c;
+    --control: #6d8ba3;
+
+    --khadag: #1762b8;
+    --khadag-deep: #2273cd;
+    --khadag-text: #8bc0f5;
+    --khadag-soft: #173a5c;
+    --gold-soft: #57430f;
+    --seal: #b82a1c;
+    --seal-deep: #cc3a2b;
+    --seal-text: #ff9c8e;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-khadag: var(--khadag);
+  --color-khadag-deep: var(--khadag-deep);
+  --color-khadag-weave: var(--khadag-weave);
+  --color-khadag-text: var(--khadag-text);
+  --color-khadag-soft: var(--khadag-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-seal: var(--seal);
+  --color-seal-deep: var(--seal-deep);
+  --color-seal-text: var(--seal-text);
+  --color-on-color: var(--on-color);
+  --color-on-gold: var(--on-gold);
+
+  --font-sans: var(--font-golos);
+  --font-display: var(--font-oswald);
+  --font-bichig: var(--font-mongolian);
+
+  --ease-out: var(--ease-out);
+
+  --text-title: clamp(1.875rem, 1.5rem + 1.8vw, 2.875rem);
+  --text-title--line-height: 1.2;
+  --text-hero: clamp(2.375rem, 1.3rem + 4.3vw, 5rem);
+  --text-hero--line-height: 1.12;
+
+  --animate-khadag-drop: khadag-drop 1100ms var(--ease-out) both;
+  --animate-fringe: fringe-sway 1800ms var(--ease-out) both;
+  --animate-rise: rise 280ms var(--ease-out) both;
+  --animate-sweep: sweep 520ms var(--ease-out) both;
+  --animate-stamp: stamp 420ms var(--ease-out) both;
+  --animate-weave: weave 1200ms linear infinite;
+
+  @keyframes khadag-drop {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes fringe-sway {
+    0% {
+      transform: skewX(0deg);
+    }
+    45% {
+      transform: skewX(9deg);
+    }
+    70% {
+      transform: skewX(-5deg);
+    }
+    100% {
+      transform: skewX(0deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes sweep {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.7) rotate(-8deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.95);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes weave {
+    to {
+      transform: translateX(-32px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--khadag-text);
+    outline-offset: 3px;
+  }
+}
+
+/* Route and shared-element transitions, driven by React <ViewTransition>. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-move);
+  z-index: 10;
+}
+::view-transition-group(.reflow) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-move);
+}
+::view-transition-old(.fade-out) {
+  animation: vt-fade 120ms var(--ease-out) reverse both;
+}
+::view-transition-new(.fade-in) {
+  animation: vt-fade 240ms var(--ease-out) both;
+}
+::view-transition-old(.forward) {
+  --shift: -48px;
+  animation:
+    140ms var(--ease-out) both vt-fade reverse,
+    320ms var(--ease-move) both vt-slide reverse;
+}
+::view-transition-new(.forward) {
+  --shift: 48px;
+  animation:
+    220ms var(--ease-out) 100ms both vt-fade,
+    320ms var(--ease-move) both vt-slide;
+}
+::view-transition-old(.back) {
+  --shift: 48px;
+  animation:
+    140ms var(--ease-out) both vt-fade reverse,
+    320ms var(--ease-move) both vt-slide reverse;
+}
+::view-transition-new(.back) {
+  --shift: -48px;
+  animation:
+    220ms var(--ease-out) 100ms both vt-fade,
+    320ms var(--ease-move) both vt-slide;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide {
+  from {
+    transform: translateX(var(--shift));
+  }
+}
+
+/* Reduced motion keeps short fades and drops everything that travels. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-name: vt-fade !important;
+    animation-duration: 120ms !important;
+    animation-delay: 0s !important;
+  }
+  ::view-transition-old(*) {
+    animation-direction: reverse !important;
+  }
 }
