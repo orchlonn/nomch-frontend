@@ -1,37 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Номч
 
-## Getting Started
+AI lawyer for Mongolia, for three audiences:
 
-First, run the development server:
+- **People** (`/`, `/ask`, `/lawyers`): ask in plain words, see which provision the answer rests on, and book a lawyer when you need one.
+- **Law firms** (`/pro`): open a case and work through eight stages. The AI gives guidance and drafts letters; the lawyer checks, edits and seals each stage.
+- **Organizations** (`/plans`): the same as Pro, with several seats.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it holds |
+| --- | --- |
+| `app/globals.css` | Colour, type and motion tokens, and the view transitions |
+| `components/ui/` | Design system. Presentational only: no data, routing or copy |
+| `components/` | Product components built from it |
+| `content/mn.ts` | All interface copy |
+| `lib/assistant.ts` | `askAssistant()`, the one place to connect the real AI service |
+| `lib/lawyers.ts` | Lawyer profiles |
+| `lib/cases.ts` | Cases: guidance, tasks, analysis and drafts for each stage |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Colour says who is speaking: blue is the AI's explanation, gold is the law, red is a human lawyer.
 
-## Learn More
+## Still sample data
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# nomch-frontend
+- `lib/assistant.ts` answers three sample questions. Its summaries of the law need a lawyer's review before launch.
+- `lib/lawyers.ts` lists invented people.
+- `lib/cases.ts` holds two invented cases. A new case description only opens one of them.
+- Booking a time sends nothing.
